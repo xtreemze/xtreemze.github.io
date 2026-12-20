@@ -19,33 +19,6 @@
   width: min(calc(100% - clamp(1.5rem, 4vw, 4rem)), var(--layout-max));
 }
 
-/* Landing-page hero: dominant statement with a deliberately narrower profile rail. */
-.hero {
-  grid-template-columns: var(--layout-columns);
-  gap: var(--layout-gutter);
-  align-items: start;
-}
-
-.hero > :first-child {
-  grid-column: 1 / span 8;
-  align-self: end;
-}
-
-.hero-aside {
-  grid-column: 10 / -1;
-  align-self: center;
-  min-width: 0;
-}
-
-.portrait-frame {
-  max-width: none;
-  margin-left: 0;
-}
-
-.signal-row {
-  grid-template-columns: 1fr;
-}
-
 /* Every landing-page section shares the same grid but composes content differently. */
 .section {
   padding-block: var(--layout-section-space);
@@ -317,14 +290,6 @@
 
 /* Tablet: preserve 12 columns but reduce offsets that would make copy too narrow. */
 @media (max-width: 1040px) {
-  .hero > :first-child {
-    grid-column: 1 / span 8;
-  }
-
-  .hero-aside {
-    grid-column: 9 / -1;
-  }
-
   .section-heading,
   #experience .section-heading,
   #about .section-heading,
@@ -370,8 +335,6 @@
     --layout-section-space: clamp(4rem, 12vw, 6.5rem);
   }
 
-  .hero > :first-child,
-  .hero-aside,
   .section-kicker,
   .section-heading,
   .section-intro,
@@ -398,18 +361,6 @@
     grid-column: 1 / -1;
   }
 
-  .hero {
-    grid-template-columns: var(--layout-columns);
-  }
-
-  .hero-aside {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .signal-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .portfolio-map article:nth-child(n),
   .principle:nth-child(n),
   .case-point:nth-child(n) {
@@ -433,11 +384,6 @@
 @media (max-width: 560px) {
   .site-shell {
     width: min(calc(100% - 1.25rem), var(--layout-max));
-  }
-
-  .hero-aside,
-  .signal-row {
-    grid-template-columns: 1fr;
   }
 
   .footer-title {
