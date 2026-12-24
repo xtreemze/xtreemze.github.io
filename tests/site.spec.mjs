@@ -142,6 +142,7 @@ for (const localeCode of localeCodes) {
     { width: 320, height: 720 },
     { width: 390, height: 844 },
     { width: 768, height: 1024 },
+    { width: 900, height: 900 },
     { width: 1024, height: 768 },
     { width: 1440, height: 1000 },
   ]) {
@@ -155,6 +156,11 @@ for (const localeCode of localeCodes) {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(overflow).toBeLessThanOrEqual(1);
+      if (viewport.width < 1024) {
+        const hero = await page.locator(".studio-hero").boundingBox();
+        const list = await page.locator(".studio-index ol").boundingBox();
+        expect(list.width).toBeCloseTo(hero.width, 0);
+      }
       await page.screenshot({
         path: testInfo.outputPath(`home-${localeCode}-${viewport.width}x${viewport.height}.png`),
         fullPage: true,

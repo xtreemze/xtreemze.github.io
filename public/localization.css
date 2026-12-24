@@ -60,12 +60,6 @@
   }
 }
 
-@media (max-width: 360px) {
-  .hero h1 {
-    font-size: clamp(2.75rem, 14vw, 3.4rem);
-  }
-}
-
 @media (forced-colors: active) {
   .language-nav a[aria-current="page"] {
     border-color: currentColor;

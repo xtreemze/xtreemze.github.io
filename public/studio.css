@@ -19,12 +19,14 @@
   gap: 0.25rem;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
-  scrollbar-gutter: stable;
+  scrollbar-width: none;
 }
 
 .studio-home .nav a {
   display: inline-flex;
   min-height: 2.75rem;
+  align-items: center;
+  border-radius: 999px;
   flex: 0 0 auto;
   padding-inline: 0.72rem;
   white-space: nowrap;
@@ -51,31 +53,33 @@
 .studio-home .hero {
   grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;
-  min-height: auto;
-  padding-block: clamp(4rem, 11vw, 8rem);
+  padding-block: clamp(2.5rem, 5vw, 5rem);
 }
 
 .studio-hero-copy {
-  align-self: center;
+  min-width: 0;
 }
 
 .studio-home .hero h1 {
-  max-width: 14ch;
-  font-size: clamp(3.2rem, 10vw, 8.8rem);
-  letter-spacing: -0.065em;
+  max-width: 21ch;
+  font-size: clamp(2.25rem, 9.5vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
 }
 
 .studio-home .hero-copy {
   max-width: 44rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
 }
 
 .studio-index {
-  align-self: stretch;
-  border-block: 1px solid var(--line);
+  min-width: 0;
 }
 
 .studio-index ol {
   display: grid;
+  border-bottom: 1px solid var(--line);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -83,14 +87,10 @@
 
 .studio-index li {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
+  grid-template-columns: 1.5rem minmax(0, 1fr);
   gap: 0.85rem;
   padding-block: 1.1rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.studio-index li:last-child {
-  border-bottom: 0;
+  border-top: 1px solid var(--line);
 }
 
 .studio-index-number {
@@ -478,11 +478,22 @@
   }
 }
 
-@media (width >= 48rem) {
-  .studio-home .hero {
-    min-height: calc(100dvh - 4.5rem);
+@media (width < 32rem) {
+  .hero-actions {
+    display: grid;
+    gap: 0.625rem;
+    margin-top: 1.5rem;
   }
+}
 
+@media (40rem <= width < 64rem) {
+  .studio-index ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+@media (width >= 48rem) {
   .section-intro-grid,
   .lab-heading,
   .experience-note {
@@ -532,17 +543,25 @@
 
 @media (width >= 64rem) {
   .studio-home .hero {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: var(--layout-columns);
+    gap: var(--layout-gutter);
     align-items: center;
+    min-height: min(52rem, calc(100svh - 4.5rem));
   }
 
   .studio-hero-copy {
     grid-column: 1 / span 8;
   }
 
-  .studio-index {
-    grid-column: 10 / -1;
+  .studio-home .hero h1 {
+    font-size: clamp(3.25rem, 5.2vw, 4.75rem);
   }
+
+  .studio-index {
+    grid-column: 9 / -1;
+    padding-inline-start: var(--layout-gutter);
+  }
+
 
   .showcase-card {
     grid-template-columns: repeat(12, minmax(0, 1fr));

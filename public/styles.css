@@ -125,11 +125,6 @@ button:focus-visible {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
-  gap: clamp(2rem, 6vw, 6rem);
-  align-items: end;
-  min-height: calc(100vh - 72px);
-  padding: clamp(5rem, 10vw, 9rem) 0 5rem;
 }
 
 .eyebrow {
@@ -149,8 +144,6 @@ button:focus-visible {
 }
 
 .hero h1 {
-  max-width: 980px;
-  font-size: clamp(3.4rem, 8.6vw, 8.7rem);
   font-weight: 760;
 }
 
@@ -194,10 +187,6 @@ button:focus-visible {
 
 .button.primary:hover {
   background: #d5ff7b;
-}
-
-.hero-aside {
-  align-self: center;
 }
 
 .portrait-frame {
@@ -475,23 +464,6 @@ button:focus-visible {
 }
 
 @media (max-width: 860px) {
-  .nav a:not(.nav-github) {
-    display: none;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    padding-top: 5rem;
-  }
-
-  .hero-aside {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 1rem;
-    align-items: end;
-  }
-
   .portrait-frame {
     margin: 0;
   }
@@ -542,14 +514,6 @@ button:focus-visible {
 
   .brand span:last-child {
     display: none;
-  }
-
-  .hero {
-    padding-top: 3.75rem;
-  }
-
-  .hero-aside {
-    grid-template-columns: 1fr;
   }
 
   .portrait-frame {
